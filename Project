@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Pressure Bloom — Deep-Sea Umbrella</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+  :root {
+    --abyss: #020b14;
+    --deep: #041428;
+    --mid: #062040;
+    --glow-blue: #00c8ff;
+    --glow-teal: #00ffcc;
+    --glow-violet: #8844ff;
+    --biolum: #00ffe0;
+    --text: #b0d8e8;
+    --accent: #00c8ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--abyss);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated deep-sea background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 100%, #041e3a 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, #021a30 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 70%, #031520 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: drift linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes drift {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) translateX(var(--drift)); opacity: 0; }
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* Header */
+  .title-block {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--glow-teal);
+    opacity: 0.7;
+    margin-bottom: 16px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--glow-blue), var(--glow-teal) 60%, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    animation: fadeIn 1.2s ease forwards;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.6;
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main umbrella visual */
+  .umbrella-visual {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 60px;
+    animation: fadeIn 1.8s ease forwards;
+  }
+
+  svg.umbrella {
+    width: min(340px, 90vw);
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(0, 200, 255, 0.3));
+  }
+
+  /* Pulse animation on bioluminescent spots */
+  .biolum-spot {
+    animation: pulse 2s ease-in-out infinite alternate;
+  }
+  .biolum-spot:nth-child(2) { animation-delay: 0.4s; }
+  .biolum-spot:nth-child(3) { animation-delay: 0.8s; }
+  .biolum-spot:nth-child(4) { animation-delay: 1.2s; }
+  .biolum-spot:nth-child(5) { animation-delay: 1.6s; }
+
+  @keyframes pulse {
+    from { opacity: 0.4; r: 4px; }
+    to { opacity: 1; r: 7px; }
+  }
+
+  .tentacle {
+    animation: sway 4s ease-in-out infinite alternate;
+    transform-origin: top center;
+  }
+  .tentacle:nth-child(2) { animation-delay: -1s; }
+  .tentacle:nth-child(3) { animation-delay: -2s; }
+  .tentacle:nth-child(4) { animation-delay: -0.5s; }
+  .tentacle:nth-child(5) { animation-delay: -1.5s; }
+  .tentacle:nth-child(6) { animation-delay: -2.5s; }
+
+  @keyframes sway {
+    from { transform: rotate(-8deg) scaleX(0.9); }
+    to { transform: rotate(8deg) scaleX(1.1); }
+  }
+
+  /* Feature cards */
+  .section-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--glow-teal);
+    margin-bottom: 28px;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, rgba(6,32,64,0.9), rgba(4,20,40,0.95));
+    border: 1px solid rgba(0,200,255,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,200,255,0.4);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glow-blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--glow-blue);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .card p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text);
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  /* Comparison table */
+  .comparison {
+    background: linear-gradient(145deg, rgba(6,32,64,0.6), rgba(2,11,20,0.8));
+    border: 1px solid rgba(0,255,204,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+
+  .comparison table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparison th {
+    padding: 18px 24px;
+    text-align: left;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(0,200,255,0.15);
+  }
+
+  .comparison th:first-child { color: #607a8a; }
+  .comparison th:nth-child(2) { color: #7a8a90; }
+  .comparison th:nth-child(3) { color: var(--glow-teal); }
+
+  .comparison td {
+    padding: 16px 24px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(0,200,255,0.07);
+    vertical-align: top;
+  }
+
+  .comparison tr:last-child td { border-bottom: none; }
+
+  .comparison td:first-child {
+    color: #5a7080;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    width: 140px;
+  }
+
+  .comparison td:nth-child(2) {
+    color: var(--text);
+    opacity: 0.65;
+    font-style: italic;
+  }
+
+  .comparison td:nth-child(3) {
+    color: var(--text);
+  }
+
+  .comparison tr:hover td {
+    background: rgba(0,200,255,0.03);
+  }
+
+  /* Cultural note */
+  .lore {
+    border-left: 2px solid var(--glow-violet);
+    padding: 24px 28px;
+    margin-bottom: 60px;
+    background: rgba(136,68,255,0.05);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .lore .lore-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--glow-violet);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .lore p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.85;
+  }
+
+  /* Depth gauge */
+  .gauge-section {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .depth-bar {
+    position: relative;
+    height: 10px;
+    background: rgba(0,200,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px auto;
+    max-width: 400px;
+  }
+
+  .depth-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--glow-violet), var(--glow-blue), var(--glow-teal));
+    border-radius: 10px;
+    animation: fillBar 2s 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
+    box-shadow: 0 0 10px var(--glow-blue);
+  }
+
+  @keyframes fillBar {
+    to { width: 82%; }
+  }
+
+  .depth-labels {
+    display: flex;
+    justify-content: space-between;
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  .depth-value {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: var(--glow-teal);
+    margin-top: 12px;
+    text-shadow: 0 0 20px var(--glow-teal);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    opacity: 0.3;
+    text-transform: uppercase;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="content">
+
+  <div class="title-block">
+    <div class="eyebrow">Object Reimagined / Deep-Sea Civilization</div>
+    <h1>The Pressure Bloom</h1>
+    <div class="subtitle">An umbrella, as conceived by the Velharith — builders of the abyssal cities</div>
+  </div>
+
+  <!-- SVG Umbrella Visual -->
+  <div class="umbrella-visual">
+    <svg class="umbrella" viewBox="0 0 340 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ambient glow -->
+      <radialGradient id="glowGrad" cx="50%" cy="40%" r="50%">
+        <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+      </radialGradient>
+      <ellipse cx="170" cy="160" rx="160" ry="120" fill="url(#glowGrad)"/>
+
+      <!-- Main membrane (canopy) - bioluminescent jellyfish-like dome -->
+      <defs>
+        <radialGradient id="canopyGrad" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#003050" stop-opacity="0.9"/>
+          <stop offset="60%" stop-color="#001828" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#00080f" stop-opacity="1"/>
+        </radialGradient>
+        <radialGradient id="shineGrad" cx="35%" cy="20%" r="40%">
+          <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Canopy dome -->
+      <path d="M 40 175 Q 60 40 170 30 Q 280 40 300 175 Q 250 200 170 205 Q 90 200 40 175 Z"
+        fill="url(#canopyGrad)" stroke="rgba(0,200,255,0.3)" stroke-width="1.5"/>
+
+      <!-- Inner shine -->
+      <path d="M 40 175 Q 60 40 170 30 Q 280 40 300 175 Q 250 200 170 205 Q 90 200 40 175 Z"
+        fill="url(#shineGrad)"/>
+
+      <!-- Membrane ridges / ribs — bioluminescent veins -->
+      <g stroke="rgba(0,200,255,0.5)" stroke-width="1" fill="none" filter="url(#glow)">
+        <path d="M 170 35 Q 165 110 140 200"/>
+        <path d="M 170 35 Q 200 115 200 202"/>
+        <path d="M 170 35 Q 130 100 95 183"/>
+        <path d="M 170 35 Q 220 105 250 187"/>
+        <path d="M 170 35 Q 100 85 65 170"/>
+        <path d="M 170 35 Q 245 90 284 173"/>
+        <!-- Outer arc veins -->
+        <path d="M 65 170 Q 115 210 170 205 Q 225 210 284 173" stroke-dasharray="4,4" stroke-width="0.8" opacity="0.5"/>
+        <path d="M 80 145 Q 125 185 170 190 Q 215 185 265 148" stroke-dasharray="4,4" stroke-width="0.8" opacity="0.4"/>
+      </g>
+
+      <!-- Bioluminescent spots along the rim -->
+      <g fill="#00ffe0" filter="url(#glow)">
+        <circle class="biolum-spot" cx="65" cy="172" r="5" opacity="0.8"/>
+        <circle class="biolum-spot" cx="100" cy="197" r="4" opacity="0.7"/>
+        <circle class="biolum-spot" cx="140" cy="206" r="5" opacity="0.9"/>
+        <circle class="biolum-spot" cx="200" cy="206" r="4" opacity="0.7"/>
+        <circle class="biolum-spot" cx="243" cy="195" r="5" opacity="0.8"/>
+        <circle class="biolum-spot" cx="280" cy="173" r="4" opacity="0.7"/>
+        <circle cx="170" cy="32" r="6" fill="#00c8ff" opacity="0.9"/>
+      </g>
+
+      <!-- Tentacles hanging from rim (pressure sensors) -->
+      <g fill="none" stroke-width="1.5">
+        <path class="tentacle" d="M 90 196 Q 80 240 88 280 Q 92 310 82 340" stroke="rgba(0,200,255,0.4)"/>
+        <path class="tentacle" d="M 115 205 Q 108 250 115 285 Q 118 308 110 335" stroke="rgba(0,255,204,0.35)"/>
+        <path class="tentacle" d="M 145 208 Q 142 255 148 288 Q 150 310 143 340" stroke="rgba(0,200,255,0.4)"/>
+        <path class="tentacle" d="M 200 208 Q 205 254 198 286 Q 196 310 205 340" stroke="rgba(0,255,204,0.35)"/>
+        <path class="tentacle" d="M 228 203 Q 236 248 228 282 Q 225 308 234 338" stroke="rgba(0,200,255,0.4)"/>
+        <path class="tentacle" d="M 254 192 Q 264 240 255 276 Q 252 305 262 332" stroke="rgba(136,68,255,0.4)"/>
+      </g>
+
+      <!-- Central spine / handle — carved from abyssal bone -->
+      <line x1="170" y1="200" x2="170" y2="390" stroke="rgba(0,200,255,0.6)" stroke-width="3"/>
+      <!-- Handle segments -->
+      <rect x="163" y="200" width="14" height="8" rx="3" fill="rgba(0,40,70,0.9)" stroke="rgba(0,200,255,0.5)" stroke-width="1"/>
+      <rect x="163" y="260" width="14" height="6" rx="2" fill="rgba(0,40,70,0.9)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+      <rect x="163" y="330" width="14" height="6" rx="2" fill="rgba(0,40,70,0.9)" stroke="rgba(0,200,255,0.4)" stroke-width="1"/>
+
+      <!-- Base anchor — magnetic clamp for wall attachment -->
+      <ellipse cx="170" cy="392" rx="22" ry="8" fill="rgba(0,40,70,0.95)" stroke="rgba(0,255,204,0.6)" stroke-width="1.5"/>
+      <circle cx="170" cy="392" r="5" fill="rgba(0,255,204,0.5)"/>
+
+      <!-- Pressure gauge orb at top -->
+      <circle cx="170" cy="28" r="12" fill="rgba(0,30,60,0.95)" stroke="rgba(0,200,255,0.7)" stroke-width="1.5"/>
+      <circle cx="170" cy="28" r="7" fill="rgba(0,200,255,0.2)"/>
+      <circle cx="168" cy="25" r="3" fill="rgba(255,255,255,0.4)"/>
+
+      <!-- Label lines -->
+      <line x1="305" y1="175" x2="340" y2="155" stroke="rgba(0,200,255,0.2)" stroke-width="0.8"/>
+      <line x1="170" y1="20" x2="240" y2="0" stroke="rgba(0,200,255,0.2)" stroke-width="0.8"/>
+    </svg>
+  </div>
+
+  <!-- Depth gauge -->
+  <div class="gauge-section">
+    <div class="section-label">Operational Depth Range</div>
+    <div class="depth-bar"><div class="depth-fill"></div></div>
+    <div class="depth-labels">
+      <span>Surface (0m)</span>
+      <span>Hadal Zone (11,000m)</span>
+    </div>
+    <div class="depth-value">4,200 m</div>
+    <div style="font-size:0.8rem; opacity:0.4; margin-top:6px; font-style:italic;">optimal deployment depth</div>
+  </div>
+
+  <!-- Feature Cards -->
+  <div class="section-label">Structural Innovations</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🪼</div>
+      <h3>Chitinous Membrane</h3>
+      <p>Woven from harvested jellyfish bell tissue, the canopy flexes with current rather than resisting it — protecting the bearer from chaotic hydrothermal vent surges.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Bioluminescent Rim</h3>
+      <p>Symbiotic bacteria colonies pulse along the edges — not for beauty, but as a social signal. Rhythm of pulses encodes the bearer's guild rank and safe-passage status.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h3>Pressure Tendrils</h3>
+      <p>Trailing filaments read ambient water pressure changes up to 40 meters ahead, feeding haptic warnings through the spine — a flood early-warning system on the move.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧲</div>
+      <h3>Magnetic Base Anchor</h3>
+      <p>The handle terminates in a magnetite clamp — snapping to designated iron-inlaid wall nodes throughout the city, storing the Bloom safely without using floor space.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🦴</div>
+      <h3>Abyssal Bone Spine</h3>
+      <p>The central rod is carved from megalodon cartilage fossil — not for strength alone, but as an heirloom material. Each spine carries a lineage inscription in raised ridges.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌀</div>
+      <h3>Collapse Geometry</h3>
+      <p>Rather than folding flat, the canopy inverts into a sealed sphere — serving as an emergency buoyancy pod if the bearer loses their footing in a current surge.</p>
+    </div>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="section-label">Surface World vs. Velharith Reimagining</div>
+  <div class="comparison">
+    <table>
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Surface Umbrella</th>
+          <th>The Pressure Bloom</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Purpose</td>
+          <td>Deflect rain / UV light</td>
+          <td>Deflect current surges, vent plumes & volcanic particulate</td>
+        </tr>
+        <tr>
+          <td>Material</td>
+          <td>Nylon, steel, plastic</td>
+          <td>Jellyfish chitin, megalodon cartilage, magnetite</td>
+        </tr>
+        <tr>
+          <td>Shape</td>
+          <td>Dome pointing up</td>
+          <td>Inverted bell, current-facing, like a swimming medusa</td>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <td>Folds flat, hangs or leans</td>
+          <td>Collapses into sphere, magnetically docks to wall nodes</td>
+        </tr>
+        <tr>
+          <td>Social Role</td>
+          <td>Fashion accessory / utility</td>
+          <td>Guild ID, status signal, safe-passage broadcast</td>
+        </tr>
+        <tr>
+          <td>Secondary Use</td>
+          <td>Self-defense prop (rarely)</td>
+          <td>Emergency buoyancy pod, pressure sensor, signaling device</td>
+        </tr>
+        <tr>
+          <td>Lifespan</td>
+          <td>1–3 years</td>
+          <td>Generational — passed down through families, re-inscribed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cultural Lore Excerpt -->
+  <div class="lore">
+    <div class="lore-label">From the Velharith Archive — Depth Scroll IV</div>
+    <p>"A Velharith child is not considered of age until they have grown their first Bloom from seed membrane. To carry a borrowed spine is to walk without a name. The rhythmic pulsing of one's Bloom in the dark corridors of the lower city is the closest thing the abyssal people have to a greeting."</p>
+  </div>
+
+  <footer>The Pressure Bloom · Velharith Deep-Sea Civilization · Object Reimagined by Claude</footer>
+</div>
+
+<script>
+  // Generate floating bioluminescent particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1;
+    const hue = Math.random() > 0.5 ? '180' : '200';
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      background: hsl(${hue}, 100%, 70%);
+      box-shadow: 0 0 ${size * 3}px hsl(${hue}, 100%, 70%);
+      animation-duration: ${Math.random() * 15 + 10}s;
+      animation-delay: ${Math.random() * -20}s;
+      --drift: ${(Math.random() - 0.5) * 100}px;
+    `;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
